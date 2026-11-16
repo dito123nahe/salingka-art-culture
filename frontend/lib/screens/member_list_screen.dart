@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'calendar_screen.dart';
 import 'attendance_screen.dart';
 import '../providers/member_provider.dart';
 import 'member_form_screen.dart';
@@ -68,6 +69,14 @@ class _MemberListScreenState extends State<MemberListScreen> {
             onPressed: () => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const BookingListScreen()),
+            ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.calendar_month),
+            tooltip: 'Kalender',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => CalendarScreen()),
             ),
           ),
         ],

@@ -10,6 +10,7 @@ use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\HonorController;
+use App\Http\Controllers\ScheduleController;
 
 
 Route::get('/user', function (Request $request) {
@@ -34,3 +35,7 @@ Route::put('bookings/{booking}/kas', [TransactionController::class, 'updateKas']
 Route::get('bookings/{booking}/honor', [HonorController::class, 'index']);
 Route::post('bookings/{booking}/honor/hitung', [HonorController::class, 'hitung']);
 Route::put('bookings/{booking}/honor/{honor}', [HonorController::class, 'update']);
+Route::get('kalender', [ScheduleController::class, 'kalender']);
+Route::put('kalender/latihan', [ScheduleController::class, 'updateLatihan']);
+Route::get('templates', [ScheduleController::class, 'templates']);
+Route::put('templates/{kode}', [ScheduleController::class, 'updateTemplate']);
