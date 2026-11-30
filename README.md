@@ -1,1 +1,96 @@
 # salingka-art-culture
+
+# SalingkaPro: Aplikasi Manajemen Sanggar Salingka Art & Culture
+
+Aplikasi mobile untuk mengelola Sanggar Salingka Art & Culture (sanggar tari
+Minang oleh mahasiswa Minang di Surabaya): anggota, repertoar tari, booking
+acara, penugasan pemain, absensi latihan, pembukuan, honor otomatis, kalender,
+dan broadcast pengingat WhatsApp.
+
+> Tugas Besar Pemrograman Aplikasi Bergerak,
+> Nama: [Sayyidina Aldhito] | NIM: [24051214139] | Dosen: [Nama Dosen]
+
+## Latar Belakang
+Pencatatan reservasi, pembukuan, dan pembagian honor pemain di sanggar masih
+manual sehingga rawan salah dan memakan waktu. Aplikasi ini mendigitalkan
+alur tersebut. Pengguna aplikasi adalah admin/pengurus sanggar.
+
+## Fitur Utama
+- Manajemen anggota (banyak peran per anggota, status aktif/cuti)
+- Katalog tari beserta kebutuhan pemain per peran
+- Booking acara, klien baru langsung dari form, peringatan jadwal bersamaan
+- Penugasan pemain per tari
+- Absensi latihan (hadir/tidak) dan rekap kehadiran
+- Pembukuan per acara (DP, pelunasan, pengeluaran, kas per job)
+- Honor otomatis berbobot jumlah penampilan
+- Kalender latihan dan event, broadcast WhatsApp dengan template yang bisa diedit
+- Pesan konfirmasi WhatsApp ke klien dan tautan Google Maps
+
+## Teknologi
+| Bagian | Teknologi |
+|---|---|
+| Frontend | Flutter (Dart), Provider, Dio |
+| Backend/API | Laravel (PHP) REST API |
+| Database | MySQL |
+
+## Struktur Repo
+```
+salingka-art-culture/
+├── frontend/   # aplikasi Flutter
+├── api/        # REST API Laravel
+└── db/         # file SQL dan diagram ERD
+```
+
+## Cara Menjalankan
+
+### 1. Database
+1. Nyalakan MySQL (misalnya lewat Laragon).
+2. Buat database `salingka_db`.
+3. Impor `db/salingka_db.sql`, atau jalankan migration (langkah 2).
+
+### 2. Backend (`api/`)
+```bash
+cd api
+composer install
+cp .env.example .env        # atur DB_DATABASE=salingka_db, DB_USERNAME, DB_PASSWORD
+php artisan key:generate
+php artisan migrate
+php artisan serve
+```
+API berjalan di `http://127.0.0.1:8000/api`.
+
+### 3. Frontend (`frontend/`)
+```bash
+cd frontend
+flutter pub get
+flutter run -d chrome
+```
+Alamat API: emulator Android memakai `http://10.0.2.2:8000/api`, HP asli
+memakai `--dart-define=API_URL=http://IP-LAPTOP:8000/api`
+(jalankan server dengan `php artisan serve --host=0.0.0.0`).
+
+## Diagram Database (ERD)
+![ERD](db/erd.png)
+
+## Endpoint API (ringkas)
+| Resource | Endpoint |
+|---|---|
+| Anggota, Peran, Tari, Klien, Booking | `/api/members`, `/roles`, `/dances`, `/clients`, `/bookings` |
+| Penugasan pemain | `/api/bookings/{id}/assignments` |
+| Pembukuan dan honor | `/api/bookings/{id}/transactions`, `/honor` |
+| Absensi | `/api/attendances`, `/attendances/rekap` |
+| Kalender dan template | `/api/kalender`, `/api/templates` |
+| Beranda | `/api/beranda` |
+
+## Tangkapan Layar
+![Beranda](docs/beranda.png)
+![Booking](docs/booking.png)
+
+## Video Demo
+[Tautan YouTube]
+
+## Pengembangan Selanjutnya
+Absensi QR code, notifikasi push, unggah foto, ekspor PDF, login admin.
+
+## Pengembang
+[Nama Lengkap], [NIM], [Kampus]
