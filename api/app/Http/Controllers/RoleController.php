@@ -14,7 +14,10 @@ class RoleController extends Controller
 
     public function store(Request $request)
     {
-        $data = $request->validate(['nama_peran' => 'required|string|max:100']);
+      $data = $request->validate([
+    'nama_peran' => 'required|string|max:100',
+    'kategori' => 'nullable|in:Penari,Musisi,Produksi,Lainnya',
+]);
         return response()->json(Role::create($data), 201);
     }
 
@@ -25,7 +28,10 @@ class RoleController extends Controller
 
     public function update(Request $request, Role $role)
     {
-        $data = $request->validate(['nama_peran' => 'required|string|max:100']);
+        $data = $request->validate([
+    'nama_peran' => 'required|string|max:100',
+    'kategori' => 'nullable|in:Penari,Musisi,Produksi,Lainnya',
+]);
         $role->update($data);
         return $role;
     }

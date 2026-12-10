@@ -20,6 +20,12 @@ class MemberController extends Controller
             'status_aktif' => 'boolean',
             'role_ids' => 'array',
             'role_ids.*' => 'exists:roles,id',
+            'kampus' => 'nullable|string|max:100',
+            'tahun_masuk' => 'nullable|integer|min:2000|max:2100',
+            'status_keterangan' => 'nullable|string|max:100',
+            'bank' => 'nullable|string|max:255',
+            'no_rekening' => 'nullable|string|max:255',
+            'atas_nama' => 'nullable|string|max:255',
         ]);
 
         $member = Member::create(collect($data)->except('role_ids')->toArray());
@@ -41,6 +47,12 @@ class MemberController extends Controller
             'status_aktif' => 'boolean',
             'role_ids' => 'array',
             'role_ids.*' => 'exists:roles,id',
+'kampus' => 'nullable|string|max:100',
+'tahun_masuk' => 'nullable|integer|min:2000|max:2100',
+'status_keterangan' => 'nullable|string|max:100',
+            'bank' => 'nullable|string|max:255',
+            'no_rekening' => 'nullable|string|max:255',
+            'atas_nama' => 'nullable|string|max:255',
         ]);
 
         $member->update(collect($data)->except('role_ids')->toArray());

@@ -22,8 +22,11 @@ class RoleProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> addRole(String nama) async {
-    await ApiService.dio.post('/roles', data: {'nama_peran': nama});
+  Future<void> addRole(String nama, String kategori) async {
+    await ApiService.dio.post(
+      '/roles',
+      data: {'nama_peran': nama, 'kategori': kategori},
+    );
     await fetchRoles();
   }
 

@@ -3,7 +3,8 @@ import 'dance.dart';
 
 class Booking {
   final int? id;
-  final int clientId;
+  final int? clientId;
+  final Map<String, dynamic>? klienBaru;
   final Client? client;
   final String jenisAcara;
   final String tanggal; // yyyy-MM-dd
@@ -15,10 +16,12 @@ class Booking {
   final String status;
   final String? catatan;
   final List<Dance> dances;
+  final double dibayar;
 
   Booking({
     this.id,
-    required this.clientId,
+    this.clientId,
+    this.klienBaru,
     this.client,
     required this.jenisAcara,
     required this.tanggal,
@@ -27,10 +30,16 @@ class Booking {
     this.lokasi,
     this.linkMaps,
     this.totalBiaya = 0,
-    this.status = 'menunggu',
+    this.status = 'dp',
     this.catatan,
     this.dances = const [],
+    this.dibayar = 0,
+    this.bayarAwal,
+    this.tanggalBayar,
   });
+
+  final double? bayarAwal;
+  final String? tanggalBayar;
 
   static String? _hm(dynamic v) {
     if (v == null) return null;
@@ -48,16 +57,18 @@ class Booking {
     jamSelesai: _hm(json['jam_selesai']),
     lokasi: json['lokasi'],
     linkMaps: json['link_maps'],
-    totalBiaya: double.parse(json['total_biaya'].toString()),
+    totalBiaya: double.tryParse('${json['total_biaya'] ?? 0}') ?? 0,
     status: json['status'],
     catatan: json['catatan'],
     dances: (json['dances'] as List? ?? [])
         .map((e) => Dance.fromJson(e))
         .toList(),
+    dibayar: double.tryParse('${json['dibayar'] ?? 0}') ?? 0,
   );
 
   Map<String, dynamic> toJson() => {
     'client_id': clientId,
+    if (klienBaru != null) 'klien_baru': klienBaru,
     'jenis_acara': jenisAcara,
     'tanggal': tanggal,
     'jam_mulai': jamMulai,
@@ -68,5 +79,7 @@ class Booking {
     'status': status,
     'catatan': catatan,
     'dance_ids': dances.map((d) => d.id).toList(),
+    if (bayarAwal != null && bayarAwal! > 0) 'bayar_awal': bayarAwal,
+    if (tanggalBayar != null) 'tanggal_bayar': tanggalBayar,
   };
 }

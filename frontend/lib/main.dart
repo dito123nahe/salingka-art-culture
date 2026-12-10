@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
 
-import 'providers/role_provider.dart';
-import 'providers/member_provider.dart';
-import 'screens/member_list_screen.dart';
-import 'providers/dance_provider.dart';
-import 'providers/client_provider.dart';
 import 'providers/booking_provider.dart';
-
-import 'package:intl/date_symbol_data_local.dart';
+import 'providers/client_provider.dart';
+import 'providers/dance_provider.dart';
+import 'providers/member_provider.dart';
+import 'providers/role_provider.dart';
+import 'providers/theme_provider.dart';
+import 'screens/splash_screen.dart';
+import 'theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,6 +17,7 @@ Future<void> main() async {
   runApp(
     MultiProvider(
       providers: [
+        ChangeNotifierProvider(create: (_) => ThemeProvider()),
         ChangeNotifierProvider(create: (_) => MemberProvider()),
         ChangeNotifierProvider(create: (_) => RoleProvider()),
         ChangeNotifierProvider(create: (_) => DanceProvider()),
@@ -32,10 +34,14 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeMode = context.watch<ThemeProvider>().mode;
     return MaterialApp(
       title: 'Salingka Art & Culture',
-      theme: ThemeData(colorSchemeSeed: Colors.red, useMaterial3: true),
-      home: const MemberListScreen(),
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: themeMode,
+      home: const SplashScreen(),
     );
   }
 }

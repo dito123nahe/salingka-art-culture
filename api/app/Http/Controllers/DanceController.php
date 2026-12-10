@@ -16,6 +16,9 @@ class DanceController extends Controller
             'roles' => 'array',
             'roles.*.role_id' => 'required|exists:roles,id',
             'roles.*.jumlah_orang' => 'required|integer|min:1',
+            'kategori' => 'required|in:Tradisional,Kreasi',
+'durasi_menit' => 'nullable|integer|min:1|max:600',
+'harga_dasar' => 'nullable|numeric|min:0|max:9999999999',
         ];
     }
 
