@@ -46,7 +46,7 @@ salingka-art-culture/
 ### 1. Database
 1. Nyalakan MySQL (misalnya lewat Laragon).
 2. Buat database `salingka_db`.
-3. Impor `db/salingka_db.sql`, atau jalankan migration (langkah 2).
+3. Database: impor db/salingka_db.sql atau jalankan php artisan migrate.
 
 ### 2. Backend (`api/`)
 ```bash
@@ -93,4 +93,4 @@ memakai `--dart-define=API_URL=http://IP-LAPTOP:8000/api`
 Absensi QR code, notifikasi push, unggah foto, ekspor PDF, login admin.
 
 ## Pengembang
-[Nama Lengkap], [NIM], [Kampus]
+[SAYYIDINA ALDHITO], [24051214139], [UNIVERSITAS NEGERI SURABAYA]
