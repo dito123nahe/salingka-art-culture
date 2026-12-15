@@ -1,19 +1,12 @@
-# salingka-art-culture
-
 # SalingkaPro: Aplikasi Manajemen Sanggar Salingka Art & Culture
 
-Aplikasi mobile untuk mengelola Sanggar Salingka Art & Culture (sanggar tari
-Minang oleh mahasiswa Minang di Surabaya): anggota, repertoar tari, booking
-acara, penugasan pemain, absensi latihan, pembukuan, honor otomatis, kalender,
-dan broadcast pengingat WhatsApp.
+Aplikasi mobile untuk mengelola Sanggar Salingka Art & Culture (sanggar tari Minang oleh mahasiswa Minang di Surabaya): anggota, repertoar tari, booking acara, penugasan pemain, absensi latihan, pembukuan, honor otomatis, kalender, dan broadcast pengingat WhatsApp.
 
-> Tugas Besar Pemrograman Aplikasi Bergerak,
-> Nama: [Sayyidina Aldhito] | NIM: [24051214139] | Dosen: [Nama Dosen]
+> **Tugas Besar Pemrograman Aplikasi Bergerak**  
+> **Nama:** Sayyidina Aldhito | **NIM:** 24051214139 | **Dosen:** [Bonda Sisephaputra, M. Kom.]
 
 ## Latar Belakang
-Pencatatan reservasi, pembukuan, dan pembagian honor pemain di sanggar masih
-manual sehingga rawan salah dan memakan waktu. Aplikasi ini mendigitalkan
-alur tersebut. Pengguna aplikasi adalah admin/pengurus sanggar.
+Pencatatan reservasi, pembukuan, dan pembagian honor pemain di sanggar masih manual sehingga rawan salah dan memakan waktu. Aplikasi ini mendigitalkan alur tersebut. Pengguna aplikasi adalah admin/pengurus sanggar.
 
 ## Fitur Utama
 - Manajemen anggota (banyak peran per anggota, status aktif/cuti)
@@ -34,7 +27,7 @@ alur tersebut. Pengguna aplikasi adalah admin/pengurus sanggar.
 | Database | MySQL |
 
 ## Struktur Repo
-```
+```text
 salingka-art-culture/
 ├── frontend/   # aplikasi Flutter
 ├── api/        # REST API Laravel
@@ -65,14 +58,12 @@ cd frontend
 flutter pub get
 flutter run -d chrome
 ```
-Alamat API: emulator Android memakai `http://10.0.2.2:8000/api`, HP asli
-memakai `--dart-define=API_URL=http://IP-LAPTOP:8000/api`
-(jalankan server dengan `php artisan serve --host=0.0.0.0`).
+Alamat API: emulator Android memakai `http://10.0.2.2:8000/api`, HP asli memakai `--dart-define=API_URL=http://IP-LAPTOP:8000/api` (jalankan server dengan `php artisan serve --host=0.0.0.0`).
 
 ## Diagram Database (ERD)
 ![ERD](db/erd.png)
 
-## Endpoint API (ringkas)
+## Endpoint API (Ringkas)
 | Resource | Endpoint |
 |---|---|
 | Anggota, Peran, Tari, Klien, Booking | `/api/members`, `/roles`, `/dances`, `/clients`, `/bookings` |
@@ -83,14 +74,13 @@ memakai `--dart-define=API_URL=http://IP-LAPTOP:8000/api`
 | Beranda | `/api/beranda` |
 
 ## Tangkapan Layar
-![Beranda](docs/beranda.png)
-![Booking](docs/booking.png)
+*(Tangkapan layar aplikasi menyusul)*
 
 ## Video Demo
-[Tautan YouTube]
+*(Tautan YouTube menyusul)*
 
 ## Pengembangan Selanjutnya
 Absensi QR code, notifikasi push, unggah foto, ekspor PDF, login admin.
 
 ## Pengembang
-[SAYYIDINA ALDHITO], [24051214139], [UNIVERSITAS NEGERI SURABAYA]
+Sayyidina Aldhito, 24051214139, Universitas Negeri Surabaya
