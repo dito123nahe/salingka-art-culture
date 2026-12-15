@@ -8,7 +8,7 @@ acara, penugasan pemain, absensi latihan, pembukuan, honor otomatis, kalender,
 dan broadcast pengingat WhatsApp.
 
 > Tugas Besar Pemrograman Aplikasi Bergerak,
-> Nama: [Sayyidina Aldhito] | NIM: [24051214139] | Dosen: [Nama Dosen]
+> Nama: [Sayyidina Aldhito] | NIM: [24051214139]
 
 ## Latar Belakang
 Pencatatan reservasi, pembukuan, dan pembagian honor pemain di sanggar masih
@@ -93,4 +93,4 @@ memakai `--dart-define=API_URL=http://IP-LAPTOP:8000/api`
 Absensi QR code, notifikasi push, unggah foto, ekspor PDF, login admin.
 
 ## Pengembang
-[Nama Lengkap], [NIM], [Kampus]
+[SAYYIDINA ALDHIO], [24051214139], [UNIVERSITAS NEGERI SURABAYA]
