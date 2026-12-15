@@ -74,7 +74,8 @@ Alamat API: emulator Android memakai `http://10.0.2.2:8000/api`, HP asli memakai
 | Beranda | `/api/beranda` |
 
 ## Tangkapan Layar
-*(Tangkapan layar aplikasi menyusul)*
+<img width="621" height="878" alt="image" src="https://github.com/user-attachments/assets/3cdf5491-4df2-4885-b939-432ddc9fef58" />
+<img width="620" height="885" alt="image" src="https://github.com/user-attachments/assets/e31bc6b4-fe1c-4ba6-ab18-a058b7be25ea" />
 
 ## Video Demo
 *(Tautan YouTube menyusul)*
