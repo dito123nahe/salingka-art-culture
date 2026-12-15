@@ -194,4 +194,51 @@ class PembukuanTest extends TestCase
         $this->postJson('/api/auth/login', ['password' => 'imami2026'])
             ->assertOk();
     }
+
+    public function test_member_with_assignments_and_honor_can_be_deleted(): void
+    {
+        $client = Client::create(['nama' => 'Pak Budi', 'sumber' => 'WhatsApp']);
+        $dance = Dance::create(['nama_tari' => 'Tari Indang', 'kategori' => 'Tradisional', 'harga_dasar' => 1500000]);
+        $role = Role::create(['nama_peran' => 'Penari', 'kategori' => 'Penari']);
+        $member = Member::create(['nama' => 'Siti', 'status_aktif' => true]);
+        $member->roles()->attach($role->id);
+
+        $booking = Booking::create([
+            'client_id' => $client->id,
+            'jenis_acara' => 'Acara Kampus',
+            'tanggal' => '2026-12-20',
+            'total_biaya' => 1500000,
+            'status' => 'lunas',
+        ]);
+        $bd = BookingDance::create([
+            'booking_id' => $booking->id,
+            'dance_id' => $dance->id,
+        ]);
+        BookingAssignment::create([
+            'booking_dance_id' => $bd->id,
+            'role_id' => $role->id,
+            'member_id' => $member->id,
+        ]);
+
+        $this->postJson("/api/bookings/{$booking->id}/honor/hitung")->assertOk();
+        $honor = HonorPayment::where('member_id', $member->id)->first();
+        $this->putJson("/api/bookings/{$booking->id}/honor/{$honor->id}", [
+            'jumlah_honor' => 300000,
+            'status_bayar' => 'sudah',
+        ])->assertOk();
+
+        // Hapus anggota meskipun sudah punya peran, penugasan, dan riwayat honor
+        $this->deleteJson("/api/members/{$member->id}")
+            ->assertNoContent();
+
+        $this->assertDatabaseMissing('members', ['id' => $member->id]);
+        $this->assertDatabaseMissing('booking_assignments', ['member_id' => $member->id]);
+        $this->assertDatabaseMissing('honor_payments', ['member_id' => $member->id]);
+        // Catatan transaksi di pembukuan tetap terjaga
+        $this->assertDatabaseHas('transactions', [
+            'booking_id' => $booking->id,
+            'keterangan' => 'Honor Siti',
+            'honor_payment_id' => null,
+        ]);
+    }
 }

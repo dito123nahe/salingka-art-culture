@@ -78,7 +78,14 @@ class _MemberListScreenState extends State<MemberListScreen> {
       ),
     );
     if (ok == true) {
-      await p.deleteMember(m.id!);
+      final err = await p.deleteMember(m.id!);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(err ?? 'Anggota "${m.nama}" berhasil dihapus'),
+          ),
+        );
+      }
     }
   }
 

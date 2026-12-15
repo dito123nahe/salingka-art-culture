@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import '../models/member.dart';
 import '../services/api_service.dart';
@@ -31,8 +32,14 @@ class MemberProvider extends ChangeNotifier {
     await fetchMembers();
   }
 
-  Future<void> deleteMember(int id) async {
-    await ApiService.dio.delete('/members/$id');
-    await fetchMembers();
+  Future<String?> deleteMember(int id) async {
+    try {
+      await ApiService.dio.delete('/members/$id');
+      await fetchMembers();
+      return null;
+    } on DioException catch (e) {
+      return e.response?.data?['message']?.toString() ??
+          'Gagal menghapus anggota';
+    }
   }
 }

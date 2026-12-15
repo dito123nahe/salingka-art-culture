@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Member;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class MemberController extends Controller
 {
@@ -65,7 +66,13 @@ class MemberController extends Controller
 
     public function destroy(Member $member)
     {
-        $member->delete();
+        DB::transaction(function () use ($member) {
+            $member->roles()->detach();
+            DB::table('booking_assignments')->where('member_id', $member->id)->delete();
+            DB::table('honor_payments')->where('member_id', $member->id)->delete();
+            DB::table('attendances')->where('member_id', $member->id)->delete();
+            $member->delete();
+        });
 
         return response()->json(null, 204);
     }
