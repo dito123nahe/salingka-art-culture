@@ -78,7 +78,7 @@ Alamat API: emulator Android memakai `http://10.0.2.2:8000/api`, HP asli memakai
 <img width="620" height="885" alt="image" src="https://github.com/user-attachments/assets/e31bc6b4-fe1c-4ba6-ab18-a058b7be25ea" />
 
 ## Video Demo
-*(Tautan YouTube menyusul)*
+( https://youtu.be/DA_GylD2Fk0 ) 
 
 ## Pengembangan Selanjutnya
 Absensi QR code, notifikasi push, unggah foto, ekspor PDF, login admin.
